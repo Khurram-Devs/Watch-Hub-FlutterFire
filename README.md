@@ -272,22 +272,7 @@ WatchHub UI across different platforms and themes *(all screens are 9:16 aspect 
 
 ---
 
-## 📁 Firestore Structure
-
-| Script | Description |
-|--------|-------------|
-| `flutter pub get` | Install all dependencies defined in `pubspec.yaml` |
-| `flutter run` | Run the app on connected device/emulator |
-| `flutter build web` | Build web release |
-| `flutter build android` | Build Android APK/AAB |
-| `flutter build ios` | Build iOS IPA |
-| `flutter analyze` | Run Dart static analysis |
-| `flutter test` | Run project tests |
-| `flutter lint` | Run linter with `flutter_lints` |
-
----
-
-## 🔐 Firebase Security Rules (Recommended)
+## 📦 Available Scripts
 
 ```javascript
 rules_version = '2';
