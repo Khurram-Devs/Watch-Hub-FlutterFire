@@ -249,25 +249,26 @@ If you need to add custom environment variables (e.g., API keys for third-party 
 
 ## 📸 Screenshots
 
-WatchHub UI across different platforms and themes:
+WatchHub UI across different platforms and themes *(all screens are 9:16 aspect ratio, displayed at reduced size for readability)*:
 
-![Home Screen Light](screenshots/home.png)
-![Home Screen Dark](screenshots/home-logged.png)
-![Catalog Grid](screenshots/catalog-grid.png)
-![Catalog List](screenshots/catalog-list.png)
-![Product Detail](screenshots/product-detail.png)
-![Cart Screen](screenshots/cart.png)
-![Checkout Screen](screenshots/checkout.png)
-![Profile Screen](screenshots/profile.png)
-![Login Screen](screenshots/login.png)
-![Signup Screen](screenshots/signup.png)
-![Navigation Drawer](screenshots/navigation-pane.png)
-![Navigation Drawer Logged](screenshots/navigation-pane-logged.png)
-![About Us](screenshots/about.png)
-![Light Theme](screenshots/light-theme.png)
-![Splash Screen](screenshots/splash-screen.png)
+<p align="center">
+  <img src="screenshots/home.png" alt="Home Screen Light" height="200" />
+  <img src="screenshots/home-logged.png" alt="Home Screen Dark" height="200" />
+  <img src="screenshots/catalog-grid.png" alt="Catalog Grid" height="200" />
+  <img src="screenshots/catalog-list.png" alt="Catalog List" height="200" />
+  <img src="screenshots/cart.png" alt="Cart Screen" height="200" />
+  <img src="screenshots/checkout.png" alt="Checkout Screen" height="200" />
+  <img src="screenshots/profile.png" alt="Profile Screen" height="200" />
+  <img src="screenshots/login.png" alt="Login Screen" height="200" />
+  <img src="screenshots/signup.png" alt="Signup Screen" height="200" />
+  <img src="screenshots/navigation-pane.png" alt="Navigation Drawer" height="200" />
+  <img src="screenshots/navigation-pane-logged.png" alt="Navigation Drawer Logged" height="200" />
+  <img src="screenshots/about.png" alt="About Us" height="200" />
+  <img src="screenshots/light-theme.png" alt="Light Theme" height="200" />
+  <img src="screenshots/splash-screen.png" alt="Splash Screen" height="200" />
+</p>
 
-*(Full screenshot gallery available in the `screenshots/` directory)*
+*(Full screenshot gallery with original dimensions available in the `screenshots/` directory)*
 
 ---
 
