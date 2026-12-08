@@ -124,7 +124,7 @@ Profile screen is modular with four tabs:
 
 ---
 
-## 🔧 Tech Stack
+## 🛠️ Tech Stack
 
 | Tech | Purpose |
 |------|---------|
@@ -249,26 +249,33 @@ If you need to add custom environment variables (e.g., API keys for third-party 
 
 ## 📸 Screenshots
 
-WatchHub UI across different platforms and themes *(all screens are 9:16 aspect ratio, displayed at reduced size for readability)*:
+WatchHub UI across different platforms and themes. Images showcase the app's responsive design and premium features across light and dark modes.
+
+<details>
+<summary>Click to expand screenshot gallery</summary>
 
 <p align="center">
-  <img src="screenshots/home.png" alt="Home Screen Light" height="200" />
-  <img src="screenshots/home-logged.png" alt="Home Screen Dark" height="200" />
-  <img src="screenshots/catalog-grid.png" alt="Catalog Grid" height="200" />
-  <img src="screenshots/catalog-list.png" alt="Catalog List" height="200" />
-  <img src="screenshots/cart.png" alt="Cart Screen" height="200" />
-  <img src="screenshots/checkout.png" alt="Checkout Screen" height="200" />
-  <img src="screenshots/profile.png" alt="Profile Screen" height="200" />
-  <img src="screenshots/login.png" alt="Login Screen" height="200" />
-  <img src="screenshots/signup.png" alt="Signup Screen" height="200" />
-  <img src="screenshots/navigation-pane.png" alt="Navigation Drawer" height="200" />
-  <img src="screenshots/navigation-pane-logged.png" alt="Navigation Drawer Logged" height="200" />
-  <img src="screenshots/about.png" alt="About Us" height="200" />
-  <img src="screenshots/light-theme.png" alt="Light Theme" height="200" />
-  <img src="screenshots/splash-screen.png" alt="Splash Screen" height="200" />
+  <img src="screenshots/home.png" alt="Home Screen Light" height="280" />
+  <img src="screenshots/home-logged.png" alt="Home Screen Dark" height="280" />
+  <img src="screenshots/catalog-grid.png" alt="Catalog Grid View" height="280" />
+  <img src="screenshots/catalog-list.png" alt="Catalog List View" height="280" />
+  <img src="screenshots/cart.png" alt="Cart Screen" height="280" />
+  <img src="screenshots/checkout.png" alt="Checkout Screen" height="280" />
+  <img src="screenshots/profile.png" alt="Profile Screen" height="280" />
+  <img src="screenshots/login.png" alt="Login Screen" height="280" />
+  <img src="screenshots/signup.png" alt="Signup Screen" height="280" />
+  <img src="screenshots/navigation-pane.png" alt="Navigation Drawer" height="280" />
+  <img src="screenshots/navigation-pane-logged.png" alt="Navigation Drawer Logged" height="280" />
+  <img src="screenshots/about.png" alt="About Us" height="280" />
+  <img src="screenshots/light-theme.png" alt="Light Theme" height="280" />
+  <img src="screenshots/splash-screen.png" alt="Splash Screen" height="280" />
 </p>
 
-*(Full screenshot gallery with original dimensions available in the `screenshots/` directory)*
+<p align="center" style="font-size: 0.85em; margin-top: 10px; color: #666;">
+  *(Full screenshot gallery with original dimensions available in the `screenshots/` directory)*
+</p>
+
+</details>
 
 ---
 
@@ -358,4 +365,4 @@ If you found **WatchHub** helpful or inspiring:
 
 ---
 
-> *This README was created from the actual repository codebase, documenting all implemented features, architecture, and usage patterns.*
+*This README was created from the actual repository codebase, documenting all implemented features, architecture, and usage patterns.*
