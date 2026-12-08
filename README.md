@@ -249,21 +249,21 @@ If you need to add custom environment variables (e.g., API keys for third-party 
 
 ## 📸 Screenshots
 
-WatchHub UI across different platforms and themes *(all screens are 9:16 aspect ratio)*:
+WatchHub UI across different platforms and themes *(all screens are 9:16 aspect ratio, displayed at reduced size for readability)*:
 
 <p align="center">
-  <img src="screenshots/home.png" alt="Home Screen" height="200" />
-  <img src="screenshots/home-logged.png" alt="Home Screen (Dark Mode)" height="200" />
-  <img src="screenshots/catalog-grid.png" alt="Catalog Grid View" height="200" />
-  <img src="screenshots/catalog-list.png" alt="Catalog List View" height="200" />
+  <img src="screenshots/home.png" alt="Home Screen Light" height="200" />
+  <img src="screenshots/home-logged.png" alt="Home Screen Dark" height="200" />
+  <img src="screenshots/catalog-grid.png" alt="Catalog Grid" height="200" />
+  <img src="screenshots/catalog-list.png" alt="Catalog List" height="200" />
   <img src="screenshots/cart.png" alt="Cart Screen" height="200" />
   <img src="screenshots/checkout.png" alt="Checkout Screen" height="200" />
   <img src="screenshots/profile.png" alt="Profile Screen" height="200" />
   <img src="screenshots/login.png" alt="Login Screen" height="200" />
   <img src="screenshots/signup.png" alt="Signup Screen" height="200" />
   <img src="screenshots/navigation-pane.png" alt="Navigation Drawer" height="200" />
-  <img src="screenshots/navigation-pane-logged.png" alt="Navigation Drawer (Logged In)" height="200" />
-  <img src="screenshots/about.png" alt="About Us Page" height="200" />
+  <img src="screenshots/navigation-pane-logged.png" alt="Navigation Drawer Logged" height="200" />
+  <img src="screenshots/about.png" alt="About Us" height="200" />
   <img src="screenshots/light-theme.png" alt="Light Theme" height="200" />
   <img src="screenshots/splash-screen.png" alt="Splash Screen" height="200" />
 </p>
@@ -272,7 +272,7 @@ WatchHub UI across different platforms and themes *(all screens are 9:16 aspect 
 
 ---
 
-## 📦 Available Scripts
+## 📁 Firestore Structure
 
 | Script | Description |
 |--------|-------------|
