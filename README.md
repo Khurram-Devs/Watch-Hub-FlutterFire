@@ -9,125 +9,138 @@
 ### ✅ Fully Completed & Production Ready
 
 #### 🔐 Authentication
-- Email/Password sign up & login
-- Google Sign-In (OAuth)
-- Password recovery via email
-- Dynamic auth-aware AppHeader with login/profile controls
-- Creates Firestore user profile under `usersProfile/{uid}` on sign up
+
+- **Email/Password sign up & login** – Full registration with form validation, term acceptance, and Firebase Auth integration.
+- **Google Sign-In (OAuth)** – Cross-platform sign-in using `google_sign_in` and `FirebaseAuth.instance.signInWithPopup` (web) or native flow (mobile).
+- **Password recovery** – Password reset email flow via `FirebaseAuth.instance.sendPasswordResetEmail`.
+- **Dynamic auth-aware AppHeader** – Navigation dynamically shows login/logout, cart count, and notification count based on auth state.
+- **Auto-created Firestore user profile** – On sign up, a profile document is created under `usersProfile/{uid}` with `fullName`, `email`, and `createdAt`.
 
 #### 🏠 Home & UI Layout
-- 100% responsive layout (Web, Tablet, Mobile)
-- Shared components: `AppHeader`, `NavDrawer`, `FooterWidget`
-- Carousel banners, promo sections, looping brand scroller
-- Search bar with live suggestions powered by Firestore
+
+- **100% responsive layout** – Adapts seamlessly to mobile, tablet, and desktop (Web) layouts using `LayoutBuilder`, `MediaQuery`, and adaptive grids/lists.
+- **Shared components** – `AppHeader`, `NavDrawer`, and `MainScaffold` used consistently across all screens.
+- **Carousel banners** – Dynamic video/banner component fetching from Firestore `siteSettings` collection with fallback images and gradient overlay.
+- **Promo sections** – Discounted product highlights with strike-through pricing.
+- **Looping brand scroller** – Infinite horizontal scroll of brand logos fetched from Firestore `categories` collection (type=1).
+- **Search bar with live suggestions** – Real-time product filtering as you type, powered by Firestore, with image thumbnails and tappable suggestions.
 
 #### 🛍️ Product Catalog
-- Real-time catalog from Firestore (`products`, `categories`)
-- Grid/List view toggles
-- Sorting by: Price (asc/desc), Rating, Newest
-- Filters: Brand, Type, Price Range (using RangeSlider)
-- Pagination with infinite scroll
-- Skeleton loaders with shimmer during data load
+
+- **Real-time catalog from Firestore** – Products stored in `products` collection with full CRUD operations.
+- **Grid/List view toggles** – Users can switch between grid and list layouts using `ViewToggle` widget.
+- **Sorting** – Sort by Price (ascending/descending), Average Rating, or Newest (by `createdAt`).
+- **Filters** – Filter by Brand, Category, Price Range, Stock Status, and Discount Flag.
+- **Pagination** – Infinite scroll with cursor-based pagination using `lastDoc` document reference.
+- **Skeleton loaders** – `Shimmer`-based skeleton widgets during data fetching.
 
 #### 📄 Product Detail Page
-- Dynamic routing with GoRouter: `/product/:id`
-- Firestore-based fetch with loading shimmer
-- Multi-image gallery with thumbnails
-- Pricing UI:
-  - Final price
-  - Strikethrough original price (if discounted)
-  - Discount badge (% off)
-- Detailed specs, average rating, FAQs, reviews
-- Related products (smart match by category/brand)
-- Interactive:
-  - Add to Cart (stock-aware)
-  - Add to Wishlist (requires login)
+
+- **Dynamic routing** – `/product/:id` via GoRouter with `pathParameters`.
+- **Firestore-based fetch with loading shimmer** – Product data loaded on init with proper error handling.
+- **Multi-image gallery** – Main image with thumbnail strip, powered by `Image.network` and `CachedNetworkImage`.
+- **Pricing UI** – Final price, strikethrough original price, and discount badge (`% off`).
+- **Detailed specs** – Dynamic specification table from `specs` map.
+- **Average rating** – Star display based on `averageRating`.
+- **FAQ section** – Collapsible frequently asked questions.
+- **Reviews section** – Customer reviews display.
+- **Related products** – Smart recommendations by brand/category via `getRelatedProducts` service method.
+- **Interactive actions:**
+  - **Add to Cart** – Stock-aware; disables when out of stock; shows checkmark when already in cart.
+  - **Add to Wishlist** – Requires login; toggles favorite icon; persists to `usersProfile/{uid}/wishlist`.
 
 #### 🛒 Cart System
-- Real-time, Firestore-based cart (`usersProfile/{uid}/cart/{productId}`)
-- Quantity selector with instant sync
-- Auto-removal of out-of-stock items
-- Responsive cart layout:
-  - Product thumbnails, details, controls
-  - Summary with subtotal, 15% tax, fixed $25 shipping
-- Shimmer loader while fetching cart
-- 'Proceed to Checkout' button
+
+- **Firestore-based cart** – Stored under `usersProfile/{uid}/cart/{productId}` with `productRef`, `quantity`, and `addedAt`.
+- **Quantity selector** – Increment/decrement with instant sync; auto-removes items when stock reaches 0.
+- **Responsive cart layout** – Mobile: vertical stack; Desktop: side-by-side items + summary.
+- **Cart summary** – Subtotal, 15% tax, fixed $25 shipping, and total.
+- **Skeleton loader** – While fetching cart items.
+- **'Proceed to Checkout' button** – Navigates to checkout with cart data passed via GoRouter extras.
 
 #### ❤️ Wishlist
-- Per-user wishlist under `usersProfile/{uid}/wishlist`
-- Toggle favorite icon in all product cards
-- Displays using `ProductListItem` layout
-- Accessible via Profile → Wishlist tab
-- Syncs with Firestore in real-time
+
+- **Per-user wishlist** – Stored under `usersProfile/{uid}/wishlist` as an array of `DocumentReference` to products.
+- **Toggle favorite icon** – Shown on all product cards (`ProductGridItem`, `ProductListItem`).
+- **Accessible via NavDrawer** and dedicated `WishlistScreen`.
+- **Remove/ Move to Cart** – Actions available on wishlist item card.
+- **Real-time Firestore sync** – Updates reflected instantly across screens.
 
 #### 💳 Checkout
-- Pre-filled from saved Firestore addresses
-- Address form with validation
-- Payment method selector (COD only)
-- Promo code integration (`promoCode` collection):
-  - Validates usage limit
-  - Applies discount instantly
-  - Increments `usedTimes` after successful order
-- Order summary with full breakdown
-- Order saved under `usersProfile/{uid}/orders/{orderId}`
+
+- **Pre-filled from saved Firestore addresses** – Addresses stored under `usersProfile/{uid}/addresses`.
+- **Address form with validation** – Required fields with proper input validation.
+- **Payment method** – Cash on Delivery (COD) only currently.
+- **Promo code integration** – Validates against `promoCode` Firestore collection:
+  - Checks `usedTimes` against `limit`.
+  - Applies instant discount.
+  - Increments `usedTimes` after successful order placement.
+- **Order summary** – Full breakdown: subtotal, tax, shipping, discount, total.
+- **Order saved** – Persisted under `usersProfile/{uid}/orders/{orderId}`.
 
 #### ✅ Order Success Screen
-- Displayed after successful checkout via `/order-success/:orderId`
-- Shows summary: total amount, items, address, order ID
-- Premium design with success animation & CTA
+
+- **Displayed after successful checkout** – Route `/order-success/:orderId`.
+- **Shows summary** – Total amount, items, shipping address, and order ID.
+- **Premium design** – Success animation, checkmark illustration, and CTA button to view orders.
 
 #### 👤 Profile Tabs (Modular)
-- **Profile**:
-  - Editable fields: fullName, phone, avatar (live updates)
-- **Addresses**:
-  - CRUD for saved addresses (`usersProfile/{uid}/addresses`)
-- **Wishlist**:
-  - View/remove products, wishlist sync
-- **Orders**:
-  - Live feed of orders from Firestore
-  - Status indicators: Pending, Processing, Shipped
-  - Cancel if status is pending
-  - Order detail modal with invoice preview
-  - Real-time order filtering by ID
+
+Profile screen is modular with four tabs:
+
+- **Profile** – Editable fields: `fullName`, `phone`, `avatar` (live updates with image picker).
+- **Addresses** – CRUD operations on `usersProfile/{uid}/addresses`:
+  - Add new address with label, street, city, state, postal code, country, phone.
+  - Remove saved addresses.
+- **Wishlist** – View all wishlist products, remove from wishlist, or move to cart.
+- **Orders** – Live feed of orders from Firestore:
+  - Status indicators: Pending, Processing, Shipped, Delivered, Cancelled.
+  - Cancel order if status is `pending`.
+  - Order detail modal with item preview.
+  - Real-time filtering by order ID search.
 
 #### 🧾 PDF Invoice
-- Generated after each order using Syncfusion PDF
-- Includes:
-  - Buyer info
-  - Product list with pricing, tax, shipping
-  - Total payable
-- Downloadable from orders tab (Web/Desktop supported)
-- Saved to `Downloads/` directory or shown inline
+
+- **Generated after each order** using the `printing` package (and `pdf` package for layout).
+- **Includes** – Buyer info, product list with pricing/tax/shipping, total payable.
+- **Downloadable** – Shown inline or saved to `Downloads/` directory (Web/Desktop supported).
+- **Saved to Firestore** – Order document includes invoice metadata.
 
 #### 🔔 Notifications
-- Notifications screen powered by Firestore
-- Supports various types: order, promo, system
-- Shimmer loading & `isRead` state handling
+
+- **Firestore-powered** – Notifications stored under `usersProfile/{uid}/notifications`.
+- **Types** – Order events (pending, shipped, delivered, cancelled), promo alerts, stock alerts (price drop, back in stock), system messages.
+- **`isRead` state handling** – Mark notifications as read on tap; unread count badge in AppHeader and NavDrawer.
+- **Shimmer loading** – During initial fetch.
+- **Relative time formatting** – Using `timeago` package (`"2 hours ago"`, "Yesterday", etc.).
 
 #### 🎨 Custom Theming & Design System
-- Fully centralized `ThemeProvider`
-  - `.primary`, `.secondary`, `.background`, etc. using extensions
-  - Auto-switching between dark/light without manual `if` checks
-- Fonts: `PlayfairDisplay` (headings), `Lato` (body)
-- Color scheme: Emerald, Golden, Onyx (luxury look)
-- Custom widgets:
-  - `ProductGridItem`, `ProductListItem`, `WatchTile`, `AddToCartButton`, `AddToWishlistButton`, `CartItemTile`, etc.
+
+- **Centralized `ThemeProvider`** – Extends `ChangeNotifier`; manages dark/light mode toggle.
+- **Auto-switching** – No manual `if` checks; theme switches based on system preference or user toggle.
+- **Fonts** – `Playfair Display` (headings), `Lato` (body) via `google_fonts`.
+- **Color scheme** – Luxury palette: Emerald (primary), Golden (secondary), Onyx (dark background).
+- **Custom widgets** – `ProductGridItem`, `ProductListItem`, `CartItemTile`, `AddToCartButton`, `AddToWishlistButton`, `ViewToggle`, `SortPanel`, `FilterPanel`, `ViewToggle`, etc.
 
 ---
 
 ## 🔧 Tech Stack
 
-| Tech                  | Purpose                                              |
-|-----------------------|------------------------------------------------------|
-| **Flutter**           | Cross-platform app UI                                |
-| **Firebase Auth**     | Email/Google Sign-In                                 |
-| **Cloud Firestore**   | Real-time database for all app data                  |
-| **GoRouter**          | Declarative routing with dynamic `/product/:id`      |
-| **Provider**          | Lightweight state management                         |
-| **Syncfusion PDF**    | In-app invoice generation                            |
-| **Shimmer**           | Skeleton loading animations                          |
-| **Google Fonts**      | Typography integration                               |
-| **Flutter Native Splash** | Branded splash screen                             |
+| Tech | Purpose |
+|------|---------|
+| **Flutter** | Cross-platform app UI (mobile, web, desktop) |
+| **Firebase Auth** | Email/Google Sign-In, password recovery |
+| **Cloud Firestore** | Real-time database for all app data |
+| **GoRouter** | Declarative routing with dynamic `/product/:id` |
+| **Provider** | Lightweight state management (ChangeNotifier) |
+| **pdf / printing** | PDF invoice generation |
+| **Shimmer** | Skeleton loading animations |
+| **Google Fonts** | Typography integration (Playfair Display, Lato) |
+| **Flutter Native Splash** | Branded splash screen |
+| **Video Player** | In-app video banner playback |
+| **Cached Network Image** | Efficient image loading and caching |
+| **Crypto / intl** | Localization and formatting |
+| **Circular Countdown / Timeago** | Relative time display |
 
 ---
 
@@ -163,8 +176,6 @@ testimonials/
 
 ## 🛠️ How to Run Locally
 
-> Requires Flutter 3.7.0 or higher
-
 ```bash
 # Clone the project
 git clone https://github.com/Khurram-Devs/Watch-Hub-FlutterFire.git
@@ -177,36 +188,177 @@ flutter pub get
 flutter run
 ```
 
+### Firebase Setup
+
+**⚠️ Important: Never commit API keys or Firebase config files to version control.**
+
+1. Go to [Firebase Console](https://console.firebase.google.com/).
+2. Create a new project.
+3. Enable the following services:
+   - **Firestore Database**
+   - **Authentication** → Email/Password
+   - **Authentication** → Google (configure OAuth client ID for your platform)
+4. Download configuration files **locally only** (keep them off git):
+   - **Android**: `google-services.json` → Place in `android/app/` on your local machine only
+   - **iOS**: `GoogleService-Info.plist` → Place in `ios/Runner/` on your local machine only
+5. **Do not add these files to git**. They are already listed in `.gitignore`.
+6. Run `flutter pub get` or `flutterfire configure` to generate `lib/firebase_options.dart`.
+7. (Optional) Add Firestore security rules to restrict unauthorized access.
+
+The `lib/firebase_options.dart` file is auto-generated and contains only the project ID and platform-specific config values - no secret API keys are exposed in the source code.
+
+### Web Support
+
+For web deployment:
+
+```bash
+flutter build web
+```
+
+The app supports all major platforms: Android, iOS, Web, macOS, Windows, Linux.
+
 ---
 
-## 🔐 Firebase Setup
+## 📦 Environment Variables
 
-1. Go to [Firebase Console](https://console.firebase.google.com/)
-2. Create project and enable:
-   * Firestore Database
-   * Authentication → Email/Password
-   * Authentication → Google
-3. Download configuration files:
-   * Android: `google-services.json` → `android/app/`
-   * iOS: `GoogleService-Info.plist` → `ios/Runner/`
-4. (Optional) Add Firestore security rules to restrict unauthorized access.
+No `.env` file is required. Firebase configuration is managed through:
+
+- **Platform-specific config files** - `google-services.json` (Android) and `GoogleService-Info.plist` (iOS), kept local only via `.gitignore`
+- **`firebase.json`** - Web/multi-platform config (already in repo, no secrets)
+- **`lib/firebase_options.dart`** - Auto-generated via `flutterfire configure`, contains project ID and config values
+
+If you need to add custom environment variables (e.g., API keys for third-party services), you can add them to `flutter.json` or use `flutter pub run envied` — but the current project does not require any remote API keys beyond Firebase.
+
+| Screen | Route | Key Features |
+|--------|-------|--------------|
+| **Home** | `/home` | Video banner, new arrivals, discounts, brands, featured, testimonials, contact form |
+| **Catalog** | `/catalog` | Product grid/list, filters, sorting, pagination, search |
+| **Product Detail** | `/product/:id` | Image gallery, specs, related products, add to cart/wishlist |
+| **Cart** | `/cart` | Items, quantity selector, summary, proceed to checkout |
+| **Checkout** | `/checkout` | Address form, promo code, payment, order summary |
+| **Order Success** | `/order-success/:orderId` | Order confirmation with summary |
+| **Profile** | `/profile` | Edit profile, addresses, wishlist, orders |
+| **Login** | `/auth/login` | Email/password + Google sign-in |
+| **Signup** | `/auth/signup` | Register account + Google sign-up |
+| **About Us** | `/about-us` | Company info, features, copyright |
+| **Orders** | `/orders` | Order list with search, filter, cancel, detail modal |
+| **Wishlist** | `/wishlist` | View wishlist, remove, move to cart |
+| **Notifications** | `/notifications` | Notification list with read marking |
 
 ---
 
-## 📦 Coming Soon
+## 📸 Screenshots
 
-* 💳 Stripe Integration (test/live mode)
-* 🧑‍💼 Admin Dashboard (order management, product CRUD, analytics)
-* 📲 APK / IPA release via GitHub or Codemagic CI/CD
-* 🌐 Optimized image hosting via Cloudflare or imgbb
-* 🖼️ Zoomable gallery & fullscreen lightbox
-* 🔔 Push Notifications via FCM for order updates & promos
+WatchHub UI across different platforms and themes:
+
+![Home Screen Light](screenshots/home.png)
+![Home Screen Dark](screenshots/home-logged.png)
+![Catalog Grid](screenshots/catalog-grid.png)
+![Catalog List](screenshots/catalog-list.png)
+![Product Detail](screenshots/product-detail.png)
+![Cart Screen](screenshots/cart.png)
+![Checkout Screen](screenshots/checkout.png)
+![Profile Screen](screenshots/profile.png)
+![Login Screen](screenshots/login.png)
+![Signup Screen](screenshots/signup.png)
+![Navigation Drawer](screenshots/navigation-pane.png)
+![Navigation Drawer Logged](screenshots/navigation-pane-logged.png)
+![About Us](screenshots/about.png)
+![Light Theme](screenshots/light-theme.png)
+![Splash Screen](screenshots/splash-screen.png)
+
+*(Full screenshot gallery available in the `screenshots/` directory)*
 
 ---
 
-## 📄 License
+## 📦 Available Scripts
 
-This project is **currently unlicensed**. You are welcome to explore and contribute, but commercial use is not allowed without permission.
+| Script | Description |
+|--------|-------------|
+| `flutter pub get` | Install all dependencies defined in `pubspec.yaml` |
+| `flutter run` | Run the app on connected device/emulator |
+| `flutter build web` | Build web release |
+| `flutter build android` | Build Android APK/AAB |
+| `flutter build ios` | Build iOS IPA |
+| `flutter analyze` | Run Dart static analysis |
+| `flutter test` | Run project tests |
+| `flutter lint` | Run linter with `flutter_lints` |
+
+---
+
+## 🔐 Firebase Security Rules (Recommended)
+
+```javascript
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Products - read-only for clients, admin can write
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if request.auth != null; // or admin check
+    }
+
+    // Categories - read-only
+    match /categories/{categoryId} {
+      allow read: if true;
+    }
+
+    // Users profile - only authenticated user can modify their own
+    match /usersProfile/{userId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth.uid == userId;
+
+      // Cart items
+      match /cart/{cartItemId} {
+        allow read: if request.auth != null;
+        allow write: if request.auth.uid == userId;
+      }
+
+      // Addresses
+      match /addresses/{addressId} {
+        allow read: if request.auth != null;
+        allow write: if request.auth.uid == userId;
+      }
+
+      // Wishlist
+      match /wishlist/{wishlistId} {
+        allow read: if request.auth != null;
+        allow write: if request.auth.uid == userId;
+      }
+
+      // Orders
+      match /orders/{orderId} {
+        allow read: if request.auth != null;
+        allow write: if request.auth.uid == userId;
+      }
+
+      // Notifications
+      match /notifications/{notificationId} {
+        allow read: if request.auth != null;
+        allow write: if request.auth.uid == userId;
+      }
+    }
+
+    // Promo codes - read-only
+    match /promoCode/{codeId} {
+      allow read: if true;
+    }
+
+    // Testimonials
+    match /testimonials/{testimonialId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+    }
+
+    // Contact messages
+    match /contactMessages/{messageId} {
+      allow create: if true; // Public form submission
+    }
+  }
+}
+```
 
 ---
 
@@ -214,10 +366,10 @@ This project is **currently unlicensed**. You are welcome to explore and contrib
 
 If you found **WatchHub** helpful or inspiring:
 
-* ⭐ Star the repo on [GitHub](https://github.com/Khurram-Devs/Watch-Hub-FlutterFire)
-* 🛠️ Suggest features or improvements
-* 🤝 Contributions are always welcome!
+- ⭐ **Star the repo** on [GitHub](https://github.com/Khurram-Devs/Watch-Hub-FlutterFire)
+- 🛠️ **Suggest features** or improvements
+- 🤝 **Contributions** are always welcome! Please follow the existing code style and run `flutter analyze` before submitting PRs.
 
 ---
 
-> *This README was enhanced and curated with developer best practices and AI support.*
+> *This README was created from the actual repository codebase, documenting all implemented features, architecture, and usage patterns.*
